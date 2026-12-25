@@ -1,0 +1,17 @@
+<%- include('_header') %>
+<form action="/continents" method="get" hx-get="/continents" hx-trigger="change, submit" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <%- include('_select', { label: 'List', name: 'list', options: listOptions, selected: list }) %>
+  <noscript><button>Show</button></noscript>
+</form>
+<section id="results" aria-live="polite">
+  <% const most = Math.max(1, ...rows.map((r) => r.systems)); %>
+  <div class="scroll"><table>
+    <thead><tr><th>Continent</th><th class="num">Supercomputers</th><th class="bar-column"><span class="hidden">Bar</span></th></tr></thead>
+    <tbody>
+      <% rows.forEach((r) => { %>
+        <tr><td><%= r.continent %></td><td class="num"><%= number(r.systems) %></td><td class="bar-column"><div class="bar" style="width: <%= r.systems / most * 100 %>%"></div></td></tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+</section>
+<%- include('_footer') %>
