@@ -405,3 +405,21 @@ FROM (SELECT system_id FROM staging.raw_top500 GROUP BY system_id HAVING COUNT(D
 -- Lists that do not contain exactly 500 systems (expected: no rows).
 SELECT list_id, COUNT(*) AS systems FROM top500.ranking GROUP BY list_id HAVING COUNT(*) <> 500;
 ```
+## Application
+
+| Tier | Technology | Location |
+|---|---|---|
+| Presentation | HTML, CSS and [htmx](https://htmx.org) in the browser | `app/views`, `app/public` |
+| Application | Express (Node.js) with EJS templates | `app/server.js`, `app/features` |
+| Data | MySQL 8.4 | `db` |
+
+| Page | Requirement |
+|---|---|
+| `/rpeak-average` | 1. Ordered average Rpeak for different regions and lists |
+| `/continents` | 2. Number of supercomputers per continent in a list, in descending order |
+| `/countries` | 3. Countries of a continent |
+| `/segments` | 4. Segments of a country in a list with their total cores, in order |
+| `/rank-range` | 5. Computers of a list between a minimum and a maximum rank |
+| `/compare` | Additional feature: compare up to four countries over all lists in a line chart |
+
+Each feature is one file in `app/features`. The server finds these files itself. In the container the project folder is `/app`.

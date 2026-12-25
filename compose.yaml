@@ -1,0 +1,40 @@
+services:
+  # Data tier: MySQL. On the first start it runs the SQL files in ./db in alphabetical order.
+  db:
+    image: mysql:8.4
+    # Allow LOAD DATA to read the file from the read-only folder /import.
+    command: ["--secure-file-priv="]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-top500-root}
+      MYSQL_DATABASE: top500
+      MYSQL_USER: ${DB_USER:-top500}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-top500}
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - ./data:/import:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      # During the import MySQL does not listen on TCP, so "healthy" means the ETL is finished.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD -e 'SELECT 1 FROM top500.ranking LIMIT 1' 2>/dev/null | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+
+  # Application tier: Express. The browser with HTML, CSS and htmx is the presentation tier.
+  app:
+    build: ./app
+    environment:
+      DB_HOST: db
+      DB_USER: ${DB_USER:-top500}
+      DB_PASSWORD: ${DB_PASSWORD:-top500}
+      DB_NAME: top500
+      PORT: 3000
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
