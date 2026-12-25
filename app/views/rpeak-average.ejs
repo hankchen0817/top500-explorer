@@ -1,0 +1,23 @@
+<%- include('_header') %>
+<form action="/rpeak-average" method="get" hx-get="/rpeak-average" hx-trigger="change, submit" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <%- include('_select', { label: 'Region', name: 'region', options: regionOptions, selected: region, empty: 'All regions' }) %>
+  <%- include('_select', { label: 'List', name: 'list', options: listOptions, selected: list, empty: 'All lists' }) %>
+  <%- include('_select', { label: 'Order', name: 'order', options: [{ id: 'desc', name: 'Highest average first' }, { id: 'asc', name: 'Lowest average first' }], selected: { id: order } }) %>
+  <noscript><button>Show</button></noscript>
+</form>
+<section id="results" aria-live="polite">
+  <% if (rows.length === 0) { %>
+    <p class="empty">This region has no systems in the selected list.</p>
+  <% } else { %>
+    <div class="scroll"><table>
+      <thead><tr><th class="num">#</th><th>Region</th><th>List</th><th class="num">Systems</th><th class="num">Average Rpeak (GFlop/s)</th></tr></thead>
+      <tbody>
+        <% rows.forEach((r, i) => { %>
+          <tr><td class="num"><%= i + 1 %></td><td><%= r.region %></td><td><%= r.list_id %> (<%= r.year %>-<%= String(r.month).padStart(2, '0') %>)</td><td class="num"><%= number(r.systems) %></td><td class="num"><%= number(r.avg_rpeak, 1) %></td></tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+    <%- include('_unit') %>
+  <% } %>
+</section>
+<%- include('_footer') %>
