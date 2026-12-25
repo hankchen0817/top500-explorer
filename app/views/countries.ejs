@@ -1,0 +1,17 @@
+<%- include('_header') %>
+<form action="/countries" method="get" hx-get="/countries" hx-trigger="change, submit" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <%- include('_select', { label: 'Continent', name: 'continent', options: continentOptions, selected: continent }) %>
+  <noscript><button>Show</button></noscript>
+</form>
+<section id="results" aria-live="polite">
+  <p class="count"><%= rows.length %> <%= rows.length === 1 ? 'country' : 'countries' %> in <%= continent?.name %></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Country</th><th>Region</th></tr></thead>
+    <tbody>
+      <% rows.forEach((r) => { %>
+        <tr><td><%= r.country %></td><td><%= r.region %></td></tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+</section>
+<%- include('_footer') %>
