@@ -1,0 +1,43 @@
+<%- include('_header') %>
+<form action="/compare" method="get" hx-get="/compare" hx-trigger="change, submit" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <%- include('_select', { label: 'Measure', name: 'metric', options: metrics, selected: metric }) %>
+  <% slots.forEach((c, i) => { %>
+    <%- include('_select', { label: 'Country ' + (i + 1), name: 'c' + (i + 1), options: countryOptions, selected: c, empty: 'None' }) %>
+  <% }) %>
+  <noscript><button>Show</button></noscript>
+</form>
+<section id="results" aria-live="polite">
+  <% if (!chart) { %>
+    <p class="empty">Select at least one country.</p>
+  <% } else { %>
+    <h2><%= metric.name %></h2>
+    <ul class="legend">
+      <% series.forEach((s) => { %><li><span class="key s<%= s.slot %>"></span><%= s.name %></li><% }) %>
+    </ul>
+    <div class="scroll"><svg viewBox="0 0 <%= chart.width %> <%= chart.height %>" role="img" aria-label="Line chart: <%= metric.name %>. The table below has the same values.">
+      <% chart.ticks.forEach((t) => { %>
+        <line class="grid" x1="<%= chart.left %>" x2="<%= chart.plotRight %>" y1="<%= t.y %>" y2="<%= t.y %>"/>
+        <text x="<%= chart.left - 8 %>" y="<%= t.y + 4 %>" text-anchor="end"><%= number(t.value, chart.tickDigits) %></text>
+      <% }) %>
+      <% chart.xLabels.forEach((l) => { %>
+        <text x="<%= l.x %>" y="<%= chart.plotBottom + 22 %>" text-anchor="middle"><%= l.text %></text>
+      <% }) %>
+      <% chart.lines.forEach((line) => { %>
+        <polyline class="line s<%= line.slot %>" points="<%= line.points.map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') %>"/>
+        <text class="end" x="<%= chart.plotRight + 12 %>" y="<%= line.labelY + 4 %>"><%= line.name %></text>
+      <% }) %>
+      <% chart.lines.forEach((line) => line.points.forEach((p) => { %>
+        <g class="point s<%= line.slot %>"><circle class="hit" cx="<%= p.x %>" cy="<%= p.y %>" r="12"/><circle class="dot" cx="<%= p.x %>" cy="<%= p.y %>" r="4"/><title><%= line.name %>, <%= p.label %>: <%= number(p.value, metric.digits) %> <%= metric.unit %></title></g>
+      <% })) %>
+    </svg></div>
+    <div class="scroll"><table>
+      <thead><tr><th>List</th><% series.forEach((s) => { %><th class="num"><%= s.name %></th><% }) %></tr></thead>
+      <tbody>
+        <% labels.forEach((label, i) => { %>
+          <tr><td><%= label %></td><% series.forEach((s) => { %><td class="num"><%= number(s.values[i], metric.digits) %></td><% }) %></tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+  <% } %>
+</section>
+<%- include('_footer') %>
