@@ -43,8 +43,8 @@ CREATE TABLE site (
   CONSTRAINT fk_site_country FOREIGN KEY (country_id) REFERENCES country (country_id)
 );
 
--- Supercomputers. system_id is the SystemID of the source. Only the site is stable over time;
--- everything that changes between lists is stored in ranking.
+-- Supercomputers. system_id is the SystemID of the source. A system belongs to one site (its most recent one);
+-- everything that develops from list to list is stored in ranking.
 CREATE TABLE supercomputer (
   system_id INT UNSIGNED NOT NULL,
   site_id   INT UNSIGNED NOT NULL,
