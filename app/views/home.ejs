@@ -1,0 +1,9 @@
+<%- include('_header') %>
+<h1>TOP500 Explorer</h1>
+<p class="lead">Explore the 500 fastest supercomputers in the world, from June 2018 to today.</p>
+<ul class="features">
+  <% features.forEach((f) => { %>
+    <li><a href="/<%= f.slug %>"><%= f.title %></a><span><%= f.description %></span></li>
+  <% }) %>
+</ul>
+<%- include('_footer') %>

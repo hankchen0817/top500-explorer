@@ -1,0 +1,118 @@
+/* Presentation tier: one style sheet for all pages, with a light and a dark theme. */
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --band: #f3f5f7;
+  --ink: #191919;
+  --muted: #5f6368;
+  --line: #dde1e6;
+  --accent: #1757ac;
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191919;
+    --band: #242629;
+    --ink: #efefef;
+    --muted: #a6a9ad;
+    --line: #3a3d41;
+    --accent: #84b9f3;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  align-items: baseline;
+  padding: 14px 24px;
+  background: var(--band);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { color: var(--ink); font-size: 18px; font-weight: 700; text-decoration: none; }
+
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+nav a { padding: 4px 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+
+main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.lead { margin: 8px 0 24px; color: var(--muted); }
+
+.features { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.features li { display: grid; grid-template-columns: 240px 1fr; gap: 0 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.features a { font-weight: 600; }
+
+form { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 24px; }
+label { display: grid; gap: 4px; max-width: 100%; color: var(--muted); font-size: 14px; }
+select, input, button {
+  max-width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+}
+input { width: 130px; }
+button { padding: 0 20px; background: var(--accent); color: var(--page); border-color: var(--accent); font-weight: 600; cursor: pointer; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: 14px; font-weight: 600; white-space: nowrap; }
+td small { display: block; color: var(--muted); font-size: 14px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.num + td, .num + th { padding-left: 16px; }
+.bar-column { width: 45%; padding-right: 0; vertical-align: middle; }
+.bar { height: 12px; background: var(--s1); border-radius: 0 4px 4px 0; }
+.count, .note { color: var(--muted); font-size: 14px; }
+.count { margin: 0 0 8px; }
+.empty { padding: 20px; background: var(--band); border-radius: 6px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Line chart */
+.s1 { --series: var(--s1); }
+.s2 { --series: var(--s2); }
+.s3 { --series: var(--s3); }
+.s4 { --series: var(--s4); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; }
+.key { display: inline-block; width: 16px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--series); }
+svg { display: block; width: 100%; min-width: 680px; margin-bottom: 24px; }
+svg text { fill: var(--muted); font-size: 12px; }
+svg .end { fill: var(--ink); font-size: 13px; }
+.grid { stroke: var(--line); }
+.line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; }
+.hit { fill: transparent; }
+.dot { fill: var(--series); stroke: var(--page); stroke-width: 2; }
+.point:hover .dot { r: 6px; }
+
+@media (max-width: 640px) {
+  header, main { padding-left: 16px; padding-right: 16px; }
+  .features li { grid-template-columns: 1fr; }
+}

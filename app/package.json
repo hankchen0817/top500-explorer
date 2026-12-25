@@ -1,0 +1,16 @@
+{
+  "name": "top500-explorer",
+  "version": "1.0.0",
+  "description": "Three-tier web application for exploring the TOP500 supercomputer lists",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "htmx.org": "^2.0.11",
+    "mysql2": "^3.27.0"
+  }
+}

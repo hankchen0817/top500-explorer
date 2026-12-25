@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= current ? current.title + ' – ' : '' %>TOP500 Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/htmx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">TOP500 Explorer</a>
+    <nav aria-label="Features">
+      <% features.forEach((f) => { %>
+        <a href="/<%= f.slug %>"<% if (current === f) { %> aria-current="page"<% } %>><%= f.title %></a>
+      <% }) %>
+    </nav>
+  </header>
+  <main>
+    <% if (current) { %>
+      <h1><%= current.title %></h1>
+      <p class="lead"><%= current.description %></p>
+    <% } %>

@@ -1,0 +1,8 @@
+<label><%= label %>
+  <select name="<%= name %>">
+    <% if (typeof empty !== 'undefined') { %><option value=""><%= empty %></option><% } %>
+    <% options.forEach((o) => { %>
+      <option value="<%= o.id %>"<% if (selected && selected.id === o.id) { %> selected<% } %>><%= o.name %></option>
+    <% }) %>
+  </select>
+</label>
