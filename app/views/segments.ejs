@@ -1,0 +1,21 @@
+<%- include('_header') %>
+<form action="/segments" method="get" hx-get="/segments" hx-trigger="change, submit" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <%- include('_select', { label: 'Country', name: 'country', options: countryOptions, selected: country }) %>
+  <%- include('_select', { label: 'List', name: 'list', options: listOptions, selected: list }) %>
+  <noscript><button>Show</button></noscript>
+</form>
+<section id="results" aria-live="polite">
+  <% if (rows.length === 0) { %>
+    <p class="empty"><%= country?.name %> has no systems in <%= list?.name %>. Select another list or country.</p>
+  <% } else { const most = Math.max(1, ...rows.map((r) => Number(r.total_cores))); %>
+    <div class="scroll"><table>
+      <thead><tr><th>Segment</th><th class="num">Systems</th><th class="num">Total cores</th><th class="bar-column"><span class="hidden">Bar</span></th></tr></thead>
+      <tbody>
+        <% rows.forEach((r) => { %>
+          <tr><td><%= r.segment %></td><td class="num"><%= number(r.systems) %></td><td class="num"><%= number(r.total_cores) %></td><td class="bar-column"><div class="bar" style="width: <%= r.total_cores / most * 100 %>%"></div></td></tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+  <% } %>
+</section>
+<%- include('_footer') %>
