@@ -1,0 +1,26 @@
+<%- include('_header') %>
+<form action="/rank-range" method="get" hx-get="/rank-range" hx-trigger="change, submit" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <%- include('_select', { label: 'List', name: 'list', options: listOptions, selected: list }) %>
+  <label>Minimum rank <input type="number" name="min" min="1" max="500" value="<%= min %>"></label>
+  <label>Maximum rank <input type="number" name="max" min="1" max="500" value="<%= max %>"></label>
+  <button>Search</button>
+</form>
+<section id="results" aria-live="polite">
+  <% if (error) { %>
+    <p class="empty" role="alert"><%= error %></p>
+  <% } else if (rows.length === 0) { %>
+    <p class="empty">No computers have these ranks in <%= list?.name %>.</p>
+  <% } else { %>
+    <p class="count"><%= rows.length %> <%= rows.length === 1 ? 'computer' : 'computers' %></p>
+    <div class="scroll"><table>
+      <thead><tr><th class="num">Rank</th><th>Computer</th><th>Site</th><th>Country</th><th class="num">Total cores</th><th class="num">Rmax (GFlop/s)</th><th class="num">Rpeak (GFlop/s)</th></tr></thead>
+      <tbody>
+        <% rows.forEach((r) => { %>
+          <tr><td class="num"><%= r.position %></td><td><%= r.computer %><small><%= r.manufacturer %></small></td><td><%= r.site %></td><td><%= r.country %></td><td class="num"><%= number(r.total_cores) %></td><td class="num"><%= number(r.rmax) %></td><td class="num"><%= number(r.rpeak) %></td></tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+    <%- include('_unit') %>
+  <% } %>
+</section>
+<%- include('_footer') %>
